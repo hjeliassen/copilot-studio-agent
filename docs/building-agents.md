@@ -6,7 +6,7 @@ Best practices and guidance for developing agents with proper ALM in mind.
 
 ### Recommended Flow
 
-```
+```plain
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
 │  Develop    │────▶│   Export    │────▶│   Review    │────▶│   Deploy    │
 │  in DEV     │     │   to Git    │     │   PR        │     │   to TEST   │
@@ -28,7 +28,7 @@ Best practices and guidance for developing agents with proper ALM in mind.
 
 When you export a Copilot Studio agent, you'll see this structure:
 
-```
+```text
 solutions/YourSolution/
 ├── botcomponents/
 │   ├── youragent.topic.Greeting/
@@ -54,6 +54,7 @@ solutions/YourSolution/
 > ⚠️ **Critical for Scalability**: Always maintain a **1:1 relationship** between agents and solutions.
 
 **Why?**
+
 - Independent deployment cycles for each agent
 - Smaller, faster deployments
 - Easier rollbacks
@@ -61,7 +62,8 @@ solutions/YourSolution/
 - Avoids deployment conflicts
 
 **Do this:**
-```
+
+```text
 solutions/
 ├── CustomerSupportAgent/     # One solution
 │   └── bots/customer-support-agent/
@@ -72,7 +74,8 @@ solutions/
 ```
 
 **Avoid this:**
-```
+
+```text
 solutions/
 └── AllMyAgents/              # ❌ Multiple agents in one solution
     └── bots/
@@ -83,7 +86,7 @@ solutions/
 
 ### 2. Use Descriptive Names
 
-```
+```text
 ✅ Good: cust_OrderStatusTopic
 ❌ Bad: topic1
 ```
@@ -116,7 +119,7 @@ Store configuration that changes between environments:
 
 Break complex conversations into smaller, reusable topics:
 
-```
+```text
 Main Topic
 ├── Subtopic: Gather Information
 ├── Subtopic: Validate Input
@@ -127,6 +130,7 @@ Main Topic
 ### 5. Error Handling
 
 Always include:
+
 - Fallback topic for unrecognized inputs
 - Error handling topic for failures
 - Escalation path to human agents
@@ -135,7 +139,7 @@ Always include:
 
 Increment version numbers meaningfully:
 
-```
+```text
 1.0.0.0  - Initial release
 1.0.1.0  - Bug fixes
 1.1.0.0  - New features
@@ -147,7 +151,7 @@ Increment version numbers meaningfully:
 The workflow deploys **managed solutions** by default (`deploy_as_managed: true`). This is the recommended approach for test and production environments.
 
 | Mode | Use Case | Behavior |
-|------|----------|----------|
+| ------ | ---------- | ---------- |
 | **Managed** (default) | Test, Prod | Components are locked; clean uninstall is supported; prevents accidental edits |
 | **Unmanaged** | Dev only | Components are editable; used for active development |
 
@@ -173,6 +177,7 @@ Each topic is stored as XML:
 ### Reviewing Topic Changes
 
 When reviewing PRs, look for:
+
 - Trigger phrase changes
 - Message content updates
 - Variable modifications
@@ -184,11 +189,12 @@ When reviewing PRs, look for:
 
 Actions let your agent call external services:
 
-```
+```text
 Agent → Action → Connector → External API
 ```
 
 Best practices:
+
 - Use Power Automate flows for complex logic
 - Keep actions focused and single-purpose
 - Handle errors gracefully
@@ -231,7 +237,7 @@ Store connections separately from the solution:
 
 Structure your solution for localization:
 
-```
+```text
 topics/
 ├── en-US/
 │   ├── Greeting
@@ -245,7 +251,7 @@ topics/
 
 Use environment variables to toggle features:
 
-```
+```text
 Topic: NewFeature
 Condition: If env_NewFeatureEnabled = true
   → Show new experience
