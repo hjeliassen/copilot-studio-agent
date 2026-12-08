@@ -6,7 +6,7 @@ This folder contains your unpacked Power Platform solutions.
 
 Each solution should be in its own subfolder:
 
-```
+```text
 solutions/
 ├── MySolution/
 │   ├── botcomponents/    # Copilot Studio topics, actions, etc.

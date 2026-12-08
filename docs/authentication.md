@@ -7,7 +7,7 @@ Both **GitHub Actions** and **Azure DevOps Pipelines** are supported. Choose the
 ## Overview
 
 | Platform | Recommended Auth Method | Secret Management |
-|----------|------------------------|-------------------|
+| ---------- | ------------------------ | ------------------- |
 | **GitHub Actions** | Workload Identity Federation (federated credentials) | No secrets to manage |
 | **Azure DevOps** | Workload Identity Federation (service connection) | No secrets to manage |
 
@@ -68,7 +68,7 @@ This is the recommended approach for GitHub Actions. **No client secrets needed.
 Create multiple federated credentials for different scenarios:
 
 | Name | Entity Type | Value | Use Case |
-|------|-------------|-------|----------|
+| ------ | ------------- | ------- | ---------- |
 | `github-env-dev` | Environment | `dev` | Export from dev |
 | `github-env-test` | Environment | `test` | Deploy to test |
 | `github-env-prod` | Environment | `prod` | Deploy to production |
@@ -80,22 +80,22 @@ Create multiple federated credentials for different scenarios:
 
 Go to **Settings > Secrets and variables > Actions > Variables**:
 
-| Variable Name | Value |
-|---------------|-------|
-| `AZURE_CLIENT_ID` | Application (client) ID |
-| `AZURE_TENANT_ID` | Directory (tenant) ID |
+| Variable Name       | Value                     |
+| ------------------- | ------------------------- |
+| `AZURE_CLIENT_ID`   | Application (client) ID   |
+| `AZURE_TENANT_ID`   | Directory (tenant) ID     |
 
 #### Environment Variables
 
 For each GitHub environment (`dev`, `test`, `prod`):
 
 | Variable Name | Example Value |
-|---------------|---------------|
+| --------------- | --------------- |
 | `POWERPLATFORM_ENVIRONMENT_URL` | `https://yourorg-test.crm.dynamics.com` |
 
 ### How It Works (GitHub)
 
-```
+```plain
 ┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
 │  GitHub Actions  │────▶│  Microsoft       │────▶│  Power Platform │
 │  (OIDC Token)    │     │  Entra ID        │     │  Environment    │
@@ -103,12 +103,12 @@ For each GitHub environment (`dev`, `test`, `prod`):
         │                        │                        │
         │  1. Request token      │                        │
         │  with claims           │                        │
-        │ ─────────────────────▶ │                        │
+        │ ────────────────────▶ │                        │
         │                        │  2. Validate claims    │
         │                        │     match federated    │
         │                        │     credential         │
         │  3. Issue access token │                        │
-        │ ◀───────────────────── │                        │
+        │ ◀──────────────────── │                        │
         │                        │                        │
         │  4. Authenticate to Power Platform              │
         │ ───────────────────────────────────────────────▶│
@@ -243,7 +243,7 @@ Update the `targetEnvironments` parameter in `.pipelines/build-and-deploy.yml`:
 
 #### With Workload Identity Federation (Recommended)
 
-```
+```plain
 ┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
 │  Azure DevOps   │────▶│  Microsoft       │────▶│  Power Platform │
 │  Pipeline       │     │  Entra ID        │     │  Environment    │
@@ -263,7 +263,7 @@ Update the `targetEnvironments` parameter in `.pipelines/build-and-deploy.yml`:
 
 #### With Client Secret (Fallback)
 
-```
+```plain
 ┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
 │  Azure DevOps   │────▶│  Microsoft       │────▶│  Power Platform │
 │  Pipeline       │     │  Entra ID        │     │  Environment    │
@@ -301,7 +301,7 @@ If you cannot use federated credentials with GitHub Actions (e.g., organizationa
 ### GitHub Secrets for Client Secret Auth
 
 | Secret Name | Value |
-|-------------|-------|
+| ------------- | ------- |
 | `POWERPLATFORM_CLIENT_ID` | Application (client) ID |
 | `POWERPLATFORM_CLIENT_SECRET` | Client secret value |
 | `POWERPLATFORM_TENANT_ID` | Directory (tenant) ID |
@@ -323,11 +323,13 @@ If you cannot use federated credentials with GitHub Actions (e.g., organizationa
 ## Verifying the Setup
 
 ### GitHub Actions
+
 1. Run the **Export Solution** workflow with a test solution
 2. Check the authentication step succeeds
 3. Verify the deployment completes successfully
 
 ### Azure DevOps
+
 1. Run the **Export Solution** pipeline manually
 2. Check the "Verify connection" step succeeds
 3. Verify the solution is exported and a PR is created
@@ -341,6 +343,7 @@ If you cannot use federated credentials with GitHub Actions (e.g., organizationa
 **Cause:** The federated credential configuration doesn't match the GitHub context.
 
 **Solution:**
+
 - Verify the organization/repository name is correct (case-sensitive)
 - Check the entity type matches (branch vs environment vs PR)
 - Ensure the branch/environment name is exact
@@ -351,6 +354,7 @@ If you cannot use federated credentials with GitHub Actions (e.g., organizationa
 **Cause:** Clock skew or token timing issue.
 
 **Solution:**
+
 - Retry the workflow
 - If persistent, check runner time synchronization
 
@@ -359,6 +363,7 @@ If you cannot use federated credentials with GitHub Actions (e.g., organizationa
 **Cause:** App Registration not configured in Power Platform.
 
 **Solution:**
+
 1. Go to Power Platform Admin Center
 2. Add App Registration as Application User in the target environment
 3. Assign System Administrator role
@@ -368,6 +373,7 @@ If you cannot use federated credentials with GitHub Actions (e.g., organizationa
 **Cause:** Missing OIDC permission in workflow.
 
 **Solution:** Add to your workflow:
+
 ```yaml
 permissions:
   id-token: write
@@ -379,6 +385,7 @@ permissions:
 **Cause:** GitHub environment not created or name mismatch.
 
 **Solution:**
+
 1. Go to **Settings > Environments**
 2. Create the environment (e.g., `test`, `prod`)
 3. Ensure the name matches exactly in workflow and federated credential
@@ -390,6 +397,7 @@ permissions:
 **Cause:** Service connection name in the pipeline doesn't match the one configured in Project Settings.
 
 **Solution:**
+
 - Go to **Project Settings > Service connections** and verify the exact name
 - Ensure the name in your pipeline YAML matches exactly (case-sensitive)
 - Check that **Grant access to all pipelines** is enabled, or authorize the specific pipeline
@@ -399,6 +407,7 @@ permissions:
 **Cause:** The pipeline hasn't been authorized to use the service connection.
 
 **Solution:**
+
 1. Run the pipeline — it will pause requesting authorization
 2. Click **View** on the authorization prompt and approve
 3. Alternatively, go to the service connection settings and add the pipeline under **Pipeline permissions**
@@ -408,6 +417,7 @@ permissions:
 **Cause:** The client secret in the service connection has expired or was entered incorrectly.
 
 **Solution:**
+
 1. Generate a new client secret in the App Registration
 2. Update the service connection in **Project Settings > Service connections**
 3. Click **Edit** and paste the new secret value
@@ -418,6 +428,7 @@ permissions:
 **Cause:** Power Platform Build Tools extension not installed in the Azure DevOps organization.
 
 **Solution:**
+
 1. Go to [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=microsoft-IsvExpTools.PowerPlatform-BuildTools)
 2. Install **Power Platform Build Tools** for your organization
 3. Retry the pipeline
@@ -427,6 +438,7 @@ permissions:
 **Cause:** Azure DevOps environment not created or user lacks permissions.
 
 **Solution:**
+
 1. Go to **Pipelines > Environments**
 2. Create the environment (e.g., `test`, `prod`)
 3. Add the required approvals and checks
@@ -437,6 +449,7 @@ permissions:
 **Cause:** The build service identity doesn't have permission to create pull requests.
 
 **Solution:**
+
 1. Go to **Project Settings > Repositories**
 2. Select your repository
 3. Under **Security**, find the **Build Service** identity
@@ -447,12 +460,14 @@ permissions:
 ## Security Best Practices
 
 ### GitHub: Federated Credentials
+
 - ✅ Use environment-based federation for production deployments
 - ✅ Create separate credentials for different scenarios (PR, deploy, etc.)
 - ✅ Regularly audit federated credential configurations
 - ✅ Use GitHub environment protection rules
 
-### Azure DevOps: Service Connections
+### Azure DevOps: Service Connection Security
+
 - ✅ Use **Workload Identity Federation** to eliminate client secrets (recommended)
 - ✅ Use the **Power Platform** service connection type (not generic)
 - ✅ If using client secrets, set short expiration and track renewal dates
@@ -462,18 +477,21 @@ permissions:
 ### Environment Protection
 
 #### GitHub
+
 1. Go to **Settings > Environments > prod**
 2. Enable **Required reviewers**
 3. Add appropriate team members
 4. Optionally add **Wait timer** for manual verification window
 
-#### Azure DevOps
+#### Azure DevOps Environment Protection
+
 1. Go to **Pipelines > Environments > prod**
 2. Click **Approvals and checks**
 3. Add **Approvals** and select the required reviewers
 4. Optionally add **Business hours** or **Exclusive lock** checks
 
 ### Power Platform Security
+
 - Grant minimum required permissions (System Administrator is convenient but broad)
 - Use environment-specific Application Users when possible
 - Monitor sign-in logs for the App Registration in Entra ID
@@ -484,7 +502,7 @@ permissions:
 ## Comparison: Authentication Methods
 
 | Aspect | Federated Credentials (GitHub) | WIF Service Connection (Azure DevOps) | Client Secret Service Connection (Azure DevOps) | Client Secrets (GitHub) |
-|--------|-------------------------------|--------------------------------------|------------------------------------------------|------------------------|
+| -------- | ------------------------------- | -------------------------------------- | ------------------------------------------------ | ------------------------ |
 | Secret rotation | Not needed | Not needed | Required (max 24 months) | Required (max 24 months) |
 | Token lifetime | Minutes | Minutes | Until revoked | Until revoked |
 | Setup complexity | Moderate | Low–Moderate | Moderate | Simple |

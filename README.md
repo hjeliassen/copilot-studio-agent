@@ -24,7 +24,7 @@ This repository provides everything you need to implement Application Lifecycle 
 ## Repository Structure
 
 | Folder | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `.github/workflows/` | GitHub Actions workflows (export, build & deploy, PR validation) |
 | `.pipelines/` | Azure DevOps pipeline definitions and shared variables |
 | `docs/` | Documentation and step-by-step guides |
@@ -37,7 +37,7 @@ This repository provides everything you need to implement Application Lifecycle 
 ### GitHub Actions
 
 | Workflow | Trigger | Description |
-|----------|---------|-------------|
+| ---------- | --------- | ------------- |
 | `export-solution.yml` | Manual | Exports solution from dev environment and creates a PR |
 | `build-and-deploy.yml` | Push to `main` | Builds and deploys solution to target environments |
 | `validate-pr.yml` | Pull Request | Validates solution structure and runs checks |
@@ -45,7 +45,7 @@ This repository provides everything you need to implement Application Lifecycle 
 ### Azure DevOps Pipelines
 
 | Pipeline | Trigger | Description |
-|----------|---------|-------------|
+| ---------- | --------- | ------------- |
 | `export-solution.yml` | Manual | Exports solution from dev environment and creates a PR |
 | `build-and-deploy.yml` | Push to `main` | Builds and deploys solution to target environments |
 | `validate-pr.yml` | Pull Request | Validates solution structure and runs checks |
@@ -61,7 +61,7 @@ This repository provides everything you need to implement Application Lifecycle 
 ## Documentation
 
 | Guide | Description |
-|-------|-------------|
+| ------- | ------------- |
 | [Getting Started](docs/getting-started.md) | End-to-end setup for first-time users |
 | [Authentication Setup](docs/authentication.md) | Federated credentials (GitHub) and Workload Identity Federation (Azure DevOps) |
 | [Azure DevOps Setup](docs/azure-devops-setup.md) | Azure DevOps-specific pipeline and environment configuration |
@@ -86,14 +86,14 @@ See [Authentication Setup](docs/authentication.md) for detailed instructions.
 #### Required GitHub Variables
 
 | Variable | Description |
-|----------|-------------|
+| ---------- | ------------- |
 | `AZURE_CLIENT_ID` | Application (client) ID from App Registration |
 | `AZURE_TENANT_ID` | Your tenant ID |
 
 #### Environment Variables (per GitHub environment)
 
 | Variable | Example | Description |
-|----------|---------|-------------|
+| ---------- | --------- | ------------- |
 | `POWERPLATFORM_ENVIRONMENT_URL` | `https://yourorg-test.crm.dynamics.com` | Target environment URL |
 
 ### Option B: Azure DevOps (Workload Identity Federation)
@@ -110,7 +110,7 @@ See [Azure DevOps Setup](docs/azure-devops-setup.md) for detailed instructions.
 #### Pipeline Variables (`.pipelines/environment-variables.yml`)
 
 | Variable | Description |
-|----------|-------------|
+| ---------- | ------------- |
 | `authorEnvironmentUrl` | Development environment URL |
 | `authorServiceConnection` | Service connection name for dev |
 
@@ -119,7 +119,7 @@ See [Azure DevOps Setup](docs/azure-devops-setup.md) for detailed instructions.
 Configure directly in the `targetEnvironments` parameter:
 
 | Property | Description |
-|----------|-------------|
+| ---------- | ------------- |
 | `environmentUrl` | Target environment URL |
 | `serviceConnectionName` | Service connection for that environment |
 
