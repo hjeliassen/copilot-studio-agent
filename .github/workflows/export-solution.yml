@@ -32,7 +32,7 @@ env:
 
 jobs:
     export-solution:
-        runs-on: windows-latest
+        runs-on: [self-hosted, Linux, X64, wsl]
         environment: dev # Uses federated credential for 'dev' environment
 
         permissions:
@@ -46,6 +46,13 @@ jobs:
               with:
                   fetch-depth: 0
 
+            - name: Isolate authentication state
+              shell: bash
+              run: |
+                  home="$(mktemp -d "$RUNNER_TEMP/export-home.XXXXXX")"
+                  echo "HOME=$home" >> "$GITHUB_ENV"
+                  echo "AZURE_CONFIG_DIR=$home/.azure" >> "$GITHUB_ENV"
+
             # Authenticate using Workload Identity Federation (recommended)
             - name: Azure Login (Federated Credentials)
               uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
@@ -56,6 +63,8 @@ jobs:
 
             - name: Install Power Platform CLI
               uses: microsoft/powerplatform-actions/actions-install@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
+              with:
+                  add-tools-to-path: true
 
             - name: Create PAC auth profile
               shell: pwsh

@@ -14,7 +14,7 @@ dotnet tool install --global Microsoft.PowerApps.CLI.Tool
 # https://aka.ms/PowerAppsCLI
 
 # Verify installation
-pac --version
+pac help
 ```
 
 ## Authenticate Locally
@@ -92,24 +92,26 @@ pwsh ./scripts/validate-solution.ps1 -SolutionFolder ./solutions/YourSolutionNam
 
 ## Testing Pipelines Locally
 
-### Running build and deploy on WSL
+### Running workflows on WSL
 
-The GitHub Actions build and deploy workflow uses a self-hosted Linux x64 runner
+The GitHub Actions workflows use a self-hosted Linux x64 runner
 with the custom label `wsl`. Register the runner **inside WSL**, following
 [GitHub's self-hosted runner instructions](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners),
 and add the `wsl` label during configuration. If your runner uses different
-labels or architecture, update `runs-on` in `build-and-deploy.yml`.
+labels or architecture, update `runs-on` in all three workflow files.
 
-Install Git, PowerShell (`pwsh`), the .NET SDK, and Azure CLI (`az`) in WSL,
+Install Git, PowerShell (`pwsh`), the .NET 10 SDK, and Azure CLI (`az`) in WSL,
 and ensure they are available on the runner service's `PATH`. The workflow
 installs the Power Platform CLI using .NET. Configure the GitHub environment
 variables and federated credentials described in [Authentication Setup](authentication.md).
 
-Keep WSL and the runner online for jobs to start. Deployments use temporary
+Keep WSL and the runner online for jobs to start. Exports and deployments use temporary
 authentication directories under the runner's temporary directory instead of
 your personal Azure CLI or PAC profiles. Use a dedicated, trusted runner:
 workflow jobs can access the host and self-hosted runners are not isolated like
-GitHub-hosted runners. The other workflows still use GitHub-hosted runners.
+GitHub-hosted runners. PR validation executes code from pull requests on this
+runner, so only allow trusted contributors to run it; use an isolated runner
+or a GitHub-hosted runner for untrusted pull requests.
 
 ### Testing GitHub Actions with act
 

@@ -11,7 +11,7 @@ Before you begin, ensure you have:
 - [ ] A Power Platform environment with Copilot Studio
 - [ ] Admin access to create App Registrations (or work with your IT admin)
 - [ ] **GitHub** account
-- [ ] A configured self-hosted WSL runner for build and deploy (see [Local Development](local-development.md#running-build-and-deploy-on-wsl))
+- [ ] A configured self-hosted WSL runner for the workflows (see [Local Development](local-development.md#running-workflows-on-wsl))
 - [ ] Basic familiarity with Git
 
 ## Step 1: Create Your Repository

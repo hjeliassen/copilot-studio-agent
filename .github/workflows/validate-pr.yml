@@ -13,7 +13,7 @@ on:
 
 jobs:
     validate:
-        runs-on: windows-latest
+        runs-on: [self-hosted, Linux, X64, wsl]
 
         steps:
             - name: Checkout repository
@@ -23,6 +23,8 @@ jobs:
 
             - name: Install Power Platform CLI
               uses: microsoft/powerplatform-actions/actions-install@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
+              with:
+                  add-tools-to-path: true
 
             - name: Detect changed solutions
               id: detect

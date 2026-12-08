@@ -14,7 +14,7 @@ This repository provides everything you need to implement Application Lifecycle 
 ## Quick Start
 
 1. **Use this template** – Click "Use this template" on GitHub
-2. **Configure your runner** – Set up the WSL runner for the build and deploy workflow (see [Local Development](docs/local-development.md#running-build-and-deploy-on-wsl))
+2. **Configure your runner** – Set up the WSL runner for the workflows (see [Local Development](docs/local-development.md#running-workflows-on-wsl))
 3. **Configure authentication** – Set up credentials for your Power Platform environments (see [Authentication Setup](docs/authentication.md))
 4. **Export your solution** – Run the export pipeline to pull your agent from the dev environment
 5. **Deploy** – Push to `main` to trigger deployment to downstream environments
