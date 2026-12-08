@@ -17,6 +17,11 @@
 # Mono auto generated files
 mono_crash.*
 
+# Machine-specific registration and deployment targets.
+**/.config/agent.config.json
+# Workspace synchronization baselines, connections, and caches.
+**/.mcs/
+
 # Build results
 [Dd]ebug/
 [Dd]ebugPublic/
