@@ -144,18 +144,16 @@ Increment version numbers meaningfully:
 
 ### 7. Managed vs Unmanaged Deployments
 
-The pipelines deploy **managed solutions** by default (`convertToManaged: true` / `deploy_as_managed: true`). This is the recommended approach for test and production environments.
+The workflow deploys **managed solutions** by default (`deploy_as_managed: true`). This is the recommended approach for test and production environments.
 
 | Mode | Use Case | Behavior |
 |------|----------|----------|
 | **Managed** (default) | Test, Prod | Components are locked; clean uninstall is supported; prevents accidental edits |
 | **Unmanaged** | Dev only | Components are editable; used for active development |
 
-> ⚠️ **When to change**: Set `convertToManaged` to `false` only if you need to deploy to a shared development environment where makers will continue editing the solution. Never deploy unmanaged to production.
+> ⚠️ **When to change**: Set `deploy_as_managed` to `false` only if you need to deploy to a shared development environment where makers will continue editing the solution. Never deploy unmanaged to production.
 
 **GitHub Actions**: Set `deploy_as_managed: false` when triggering the workflow.
-
-**Azure DevOps**: Set `convertToManaged: false` in the pipeline parameter when running manually, or change the default in `.pipelines/build-and-deploy.yml`.
 
 ## Working with Topics
 

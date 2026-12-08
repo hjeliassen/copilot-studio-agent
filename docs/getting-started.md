@@ -2,7 +2,7 @@
 
 This guide will help you set up ALM (Application Lifecycle Management) for your Copilot Studio agents and Power Platform solutions.
 
-This starter kit supports both **GitHub Actions** and **Azure DevOps Pipelines**. Follow the path that matches your CI/CD platform.
+This starter kit uses **GitHub Actions**.
 
 ## Prerequisites
 
@@ -10,37 +10,24 @@ Before you begin, ensure you have:
 
 - [ ] A Power Platform environment with Copilot Studio
 - [ ] Admin access to create App Registrations (or work with your IT admin)
-- [ ] **GitHub** account **or** access to an **Azure DevOps** project
+- [ ] **GitHub** account
+- [ ] A configured self-hosted WSL runner for build and deploy (see [Local Development](local-development.md#running-build-and-deploy-on-wsl))
 - [ ] Basic familiarity with Git
 
 ## Step 1: Create Your Repository
-
-### GitHub
 
 1. Click **"Use this template"** on the GitHub repository page
 2. Name your repository (e.g., `my-company-agents`)
 3. Choose visibility (private recommended for production solutions)
 4. Click **Create repository from template**
 
-### Azure DevOps
-
-1. Create a new repository in your Azure DevOps project
-2. Clone this starter kit and push it to your new repo:
-   ```bash
-   git clone https://github.com/microsoft/copilot-alm-starter.git my-company-agents
-   cd my-company-agents
-   git remote set-url origin https://dev.azure.com/yourorg/yourproject/_git/my-company-agents
-   git push -u origin --all
-   ```
-3. You can safely delete the `.github/` folder if you only use Azure DevOps (and vice versa)
-
 ## Step 2: Set Up Authentication
 
-Both platforms require a **Service Principal** (App Registration) with access to your Power Platform environments.
+GitHub Actions requires a **Service Principal** (App Registration) with access to your Power Platform environments.
 
 > 💡 **Don't forget**: Update `.github/CODEOWNERS` to replace `@your-team` with your actual team or user handles. This ensures the right people are automatically added as reviewers on PRs.
 
-### Common Steps (Both Platforms)
+### Create the Service Principal
 
 1. Create an App Registration in Microsoft Entra ID
 2. Note the **Application (client) ID** and **Directory (tenant) ID**
@@ -54,16 +41,6 @@ Both platforms require a **Service Principal** (App Registration) with access to
 
 See [Authentication Setup](authentication.md) for detailed instructions.
 
-### Azure DevOps – Service Connections
-
-4. In Azure DevOps, go to **Project Settings > Service connections**
-5. Create a **Power Platform** service connection for each environment
-   - Choose **Workload Identity Federation** (recommended) to avoid managing client secrets
-   - Or use a **client secret** if WIF is not available
-6. Update `.pipelines/environment-variables.yml` with your connection names and URLs
-
-See [Azure DevOps Setup](azure-devops-setup.md) for detailed instructions.
-
 ## Step 3: Configure Environments
 
 ### GitHub Environments
@@ -76,20 +53,7 @@ Create environments in your repository settings (`Settings > Environments`):
 | `test` | Pre-production testing | Optional reviewers |
 | `prod` | Production | Required reviewers |
 
-### Azure DevOps Environments
-
-Create environments in **Pipelines > Environments**:
-
-| Environment | Purpose | Approvals |
-|-------------|---------|-----------|
-| `test` | Pre-production testing | Optional |
-| `prod` | Production | Required approvals + checks |
-
-> 💡 For Azure DevOps, also update the `targetEnvironments` parameter in `.pipelines/build-and-deploy.yml`.
-
 ## Step 4: Export Your First Solution
-
-### GitHub
 
 1. Go to the **Actions** tab in your repository
 2. Select **Export Solution** workflow
@@ -99,14 +63,7 @@ Create environments in **Pipelines > Environments**:
    - **Environment URL**: Your dev environment URL
 5. Click **Run workflow**
 
-### Azure DevOps
-
-1. Go to **Pipelines** and create a new pipeline from `.pipelines/export-solution.yml`
-2. Run the pipeline with:
-   - **Solution name**: Your solution's unique name
-   - **Environment URL**: (optional – defaults to `authorEnvironmentUrl` in variables)
-
-Both platforms will:
+The workflow will:
 - Export your solution
 - Unpack it to the `solutions/` folder
 - Create a Pull Request with the changes
@@ -124,15 +81,12 @@ Once merged to `main`, the **Build and Deploy** pipeline automatically:
 1. Builds the solution (packs it into a `.zip`)
 2. Deploys to the first target environment (usually `test`)
 
-For production deployment:
-- **GitHub**: Manually trigger the workflow and select `prod`
-- **Azure DevOps**: The pipeline automatically promotes through environments (with approval gates)
+For production deployment, manually trigger the workflow and select `prod`.
 
 ## Next Steps
 
 - [Building Copilot Studio Agents](building-agents.md) – Best practices for agent development
 - [Environment Configuration](environment-configuration.md) – Deployment settings, connection references
-- [Azure DevOps Setup](azure-devops-setup.md) – Azure DevOps-specific configuration
 - [Troubleshooting](troubleshooting.md) – Common issues and solutions
 
 ## Folder Structure Explained
@@ -140,9 +94,8 @@ For production deployment:
 ```
 your-repo/
 ├── .github/workflows/     # GitHub Actions pipelines
-├── .pipelines/            # Azure DevOps pipelines
 ├── docs/                  # Documentation
-├── scripts/               # Reusable PowerShell scripts (both platforms)
+├── scripts/               # Reusable PowerShell scripts
 ├── solutions/             # Your unpacked solutions
 │   └── MySolution/
 │       ├── botcomponents/ # Agent topics, actions, etc.
@@ -198,5 +151,5 @@ git push origin feature/new-topic
 
 - Check the [Local Development Guide](local-development.md) for testing commands locally
 - Check the [Troubleshooting Guide](troubleshooting.md)
-- Open a GitHub Issue or Azure DevOps Work Item
+- Open a GitHub Issue
 - Review [Power Platform documentation](https://learn.microsoft.com/power-platform/alm/)

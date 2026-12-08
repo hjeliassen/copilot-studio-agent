@@ -92,6 +92,25 @@ pwsh ./scripts/validate-solution.ps1 -SolutionFolder ./solutions/YourSolutionNam
 
 ## Testing Pipelines Locally
 
+### Running build and deploy on WSL
+
+The GitHub Actions build and deploy workflow uses a self-hosted Linux x64 runner
+with the custom label `wsl`. Register the runner **inside WSL**, following
+[GitHub's self-hosted runner instructions](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners),
+and add the `wsl` label during configuration. If your runner uses different
+labels or architecture, update `runs-on` in `build-and-deploy.yml`.
+
+Install Git, PowerShell (`pwsh`), the .NET SDK, and Azure CLI (`az`) in WSL,
+and ensure they are available on the runner service's `PATH`. The workflow
+installs the Power Platform CLI using .NET. Configure the GitHub environment
+variables and federated credentials described in [Authentication Setup](authentication.md).
+
+Keep WSL and the runner online for jobs to start. Deployments use temporary
+authentication directories under the runner's temporary directory instead of
+your personal Azure CLI or PAC profiles. Use a dedicated, trusted runner:
+workflow jobs can access the host and self-hosted runners are not isolated like
+GitHub-hosted runners. The other workflows still use GitHub-hosted runners.
+
 ### Testing GitHub Actions with act
 
 ```bash
@@ -104,19 +123,6 @@ act workflow_dispatch \
   -W .github/workflows/validate-pr.yml \
   --input solution_name=YourSolution
 ```
-
-### Testing Azure DevOps Pipelines
-
-Azure DevOps doesn't have a direct local runner like `act`. Instead:
-
-1. **Test scripts independently** – Run the PowerShell scripts locally:
-   ```bash
-   pwsh ./scripts/validate-solution.ps1 -SolutionFolder ./solutions/YourSolution
-   pwsh ./scripts/extract-solution-metadata.ps1 -SolutionFolder ./solutions/YourSolution
-   ```
-2. **Test pack/unpack** – Use `pac` CLI directly (see commands above)
-3. **Push to a feature branch** – Create a PR to trigger the `validate-pr.yml` pipeline
-4. **Use pipeline YAML validation** – Install the [Azure Pipelines VS Code extension](https://marketplace.visualstudio.com/items?itemName=ms-azure-devops.azure-pipelines) for syntax checking
 
 ### Manual Testing Checklist
 
@@ -179,4 +185,3 @@ Recommended VS Code extensions:
 - **Power Platform Tools** – Official extension for Power Platform development
 - **PowerShell** – For running scripts
 - **YAML** – For editing workflow and pipeline files
-- **Azure Pipelines** – Syntax highlighting and validation for Azure DevOps YAML pipelines
